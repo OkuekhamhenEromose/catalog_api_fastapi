@@ -1,45 +1,7 @@
 
-# from sqlalchemy import func, select
-# from sqlalchemy.orm import Session
-# from app import models, schemas
+
 from sqlalchemy.exc import IntegrityError
 from app.errors import DomainConflict
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 from app import models, schemas
 from sqlalchemy.orm import Session
 from sqlalchemy import select, func
@@ -157,17 +119,17 @@ def list_books(db: Session, *, author_id, in_stock, min_price, max_price, q, sor
 
 
 
-# def create_author(db: Session, data: schemas.AuthorCreate):
+# def create_author(db: Session, data: schemas.AuthorCreate):(*)
 #     author = models.Author(**data.model_dump())
 #     db.add(author)
 #     db.commit()
 #     return author
 
 # def get_author(db: Session, author_id: int) -> models.Author | None:
-#     db.get(models.Author, author_id)
+#     return db.get(models.Author, author_id)
 
 # def list_authors(db: Session, offset: int, limit: int):
-#     total = db.scalar(select(func.count(), select_from(models.Author)))
+#     total = db.scalar(select(func.count(), select_from(models.Author)))(*)
 #     stmt = select(models.Author).order_by(models.Author.id).limit(limit).offset(offset)
 #     return list(db.scalar(stmt()), total)
 

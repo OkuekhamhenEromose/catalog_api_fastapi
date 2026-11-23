@@ -25,7 +25,7 @@ class AuthorPage(BaseModel):
     total: int
     limit: int
     offset: int
-# 
+# Excellent for feature 1
 
 class BookCreate(BaseModel):
     model_config = ConfigDict(str_strip_whitespace=True, extra="forbid")
