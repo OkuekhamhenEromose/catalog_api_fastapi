@@ -31,87 +31,28 @@ def delete_author(db: Session, author: models.Author) -> None:
 
 
 # ---- books ---------------------------------------------------------------
-# def create_book(db: Session, data: schemas.BookCreate) -> models.Book:
-#     book = models.Book(**data.model_dump())
-#     db.add(book)
-#     db.commit()
-#     return book
-
-
-# def get_book(db: Session, book_id: int) -> models.Book | None:
-#     return db.get(models.Book, book_id)
-
-
-# def update_book(db: Session, book: models.Book, changes: dict) -> models.Book:
-#     for field, value in changes.items():
-#         setattr(book, field, value)
-#     db.commit()
-#     return book
-
-
-# def delete_book(db: Session, book: models.Book) -> None:
-#     db.delete(book)
-#     db.commit()
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-def create_book(db: Session, data: schemas.BookCreate) -> models.Book | None:
+def create_book(db: Session, data: schemas.BookCreate) -> models.Book:
     book = models.Book(**data.model_dump())
     db.add(book)
     db.commit()
     return book
 
 
-def get_book(db: Session, book_id: int)-> models.Book | None:
+def get_book(db: Session, book_id: int) -> models.Book | None:
     return db.get(models.Book, book_id)
 
-def update_book(db: Session, book: models.Book, changes: dict)-> models.Book:
-    for field,value in changes.item():
-        db.commit(book, field, value)
 
-    return db.commit()
+def update_book(db: Session, book: models.Book, changes: dict) -> models.Book:
+    for field, value in changes.items():
+        setattr(book, field, value)
+    db.commit()
+    return book
 
 
-def delete_book(db: Session, book: models.Book)-> None:
+def delete_book(db: Session, book: models.Book) -> None:
     db.delete(book)
     db.commit()
+
 
 
 # ---- book listing --------------------------------------------------------
